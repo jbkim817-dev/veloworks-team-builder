@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veloworks Team Builder 2026 · v1.4</title>
+<style>
+  :root{
+    --navy:#16305e; --navy-deep:#0f2347; --blue:#2b5cd9; --blue-soft:#eaf0fd;
+    --ink:#1a2233; --ink-2:#4a5568; --ink-3:#8492a6;
+    --bg:#f5f7fa; --card:#ffffff; --line:#e3e8f0;
+    --green:#0e7a4f; --green-soft:#e7f5ee;
+    --amber:#9a6b00; --amber-soft:#fdf3dd;
+    --red:#b3382c; --red-soft:#fdecea;
+    --violet:#5b3fa8; --violet-soft:#efeafa;
+    --teal:#0b6e6e; --teal-soft:#e4f4f4;
+    --rose:#a83a6b; --rose-soft:#fbebf2;
+    --slate:#3d5570; --slate-soft:#e9eef4;
+    --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:15px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px 80px}
+
+  /* ── header ── */
+  header{background:linear-gradient(135deg,var(--navy-deep) 0%,var(--navy) 60%,#1d3f7e 100%);color:#fff;padding:52px 0 44px;margin-bottom:36px}
+  header .wrap{padding-bottom:0}
+  .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9db4dd;font-weight:600;margin-bottom:10px}
+  header h1{font-size:32px;font-weight:800;letter-spacing:-.01em}
+  header p.sub{margin-top:10px;color:#c6d4ee;max-width:800px;font-size:15px}
+  .vtag{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:99px;font-size:12px;font-weight:700;padding:2px 12px;margin-left:10px;vertical-align:6px}
+  .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+  .hstat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:16px 18px}
+  .hstat .k{font-size:12px;color:#9db4dd;font-weight:600;margin-bottom:4px}
+  .hstat .v{font-size:22px;font-weight:800;letter-spacing:-.01em}
+  .hstat .d{font-size:12px;color:#b7c7e6;margin-top:2px}
+
+  /* ── nav ── */
+  nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-bottom:36px}
+  nav .wrap{display:flex;gap:4px;padding-top:0;padding-bottom:0;overflow-x:auto}
+  nav a{display:block;padding:13px 12px;font-size:13.5px;font-weight:600;color:var(--ink-2);text-decoration:none;border-bottom:2.5px solid transparent;white-space:nowrap}
+  nav a:hover{color:var(--navy)}
+  nav a.on{color:var(--navy);border-bottom-color:var(--blue)}
+
+  /* ── sections ── */
+  section{margin-bottom:56px}
+  .sec-label{font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);font-weight:700;margin-bottom:6px}
+  h2{font-size:23px;font-weight:800;letter-spacing:-.01em;margin-bottom:6px}
+  .sec-desc{color:var(--ink-2);font-size:14.5px;margin-bottom:22px;max-width:840px}
+  .badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;vertical-align:2px}
+  .badge.b-fixed{background:var(--blue-soft);color:var(--blue)}
+  .badge.b-new{background:var(--green-soft);color:var(--green)}
+  .badge.b-goal{background:#eef1f5;color:var(--ink-2)}
+  .badge.b-warn{background:var(--red-soft);color:var(--red)}
+
+  /* ── purpose cards ── */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .pcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+  .pcard .num{width:26px;height:26px;border-radius:8px;background:var(--navy);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+  .pcard h3{font-size:16px;font-weight:800;margin-bottom:6px}
+  .pcard p{font-size:13.5px;color:var(--ink-2)}
+  .mission{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:var(--radius);padding:22px 26px;margin-bottom:16px}
+  .mission .m1{font-size:13px;font-weight:700;color:var(--blue);margin-bottom:4px}
+  .mission .m2{font-size:18px;font-weight:800}
+  .mission .m3{font-size:14px;color:var(--ink-2);margin-top:6px}
+
+  /* ── strategy cards ── */
+  .strat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;position:relative}
+  .strat .tag{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;display:inline-block;padding:3px 9px;border-radius:6px}
+  .strat h3{font-size:16.5px;font-weight:800;margin-bottom:8px}
+  .strat ul{list-style:none;margin-top:8px}
+  .strat li{font-size:13.5px;color:var(--ink-2);padding:5px 0 5px 16px;position:relative;border-top:1px dashed #edf0f5}
+  .strat li:first-child{border-top:none}
+  .strat li::before{content:"";position:absolute;left:2px;top:13px;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.5}
+  .strat .owner{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3)}
+  .strat .owner b{color:var(--ink);font-weight:700}
+  .grid-strat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+
+  /* ── org chart ── */
+  .org-pillars{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+  .pillar{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+  .pillar .ph{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px;padding:5px 12px;border-radius:8px;display:inline-block}
+  .org-node{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:11px 18px;min-width:150px}
+  .org-node .nm{font-weight:800;font-size:15px}
+  .org-node .rl{font-size:12px;color:var(--ink-2);margin-top:1px}
+  .org-node.lv1{border:none;color:#fff}
+  .org-node.lv1 .rl{color:rgba(255,255,255,.75)}
+  .pillar .col{display:flex;flex-direction:column;gap:0;align-items:flex-start}
+  .vline{width:2px;height:16px;background:var(--line);margin-left:36px}
+  .indent{margin-left:24px}
+  .flow{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}
+  .flow h3{font-size:15px;font-weight:800;margin-bottom:14px}
+  .flow-row{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+  .fstep{flex:1;min-width:150px;background:var(--blue-soft);border-radius:12px;padding:13px 15px;position:relative}
+  .fstep .fs1{font-size:11.5px;font-weight:800;color:var(--blue);letter-spacing:.04em}
+  .fstep .fs2{font-size:13.5px;font-weight:700;margin-top:2px}
+  .fstep .fs3{font-size:12px;color:var(--ink-2);margin-top:3px}
+  .farrow{display:flex;align-items:center;padding:0 8px;color:var(--ink-3);font-weight:800;font-size:16px}
+  .fnote{margin-top:12px;font-size:12.5px;color:var(--ink-3)}
+
+  /* ── agency ── */
+  .agency-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+  .tier{display:flex;gap:14px;padding:14px 0;border-top:1px dashed #e6ebf2;align-items:flex-start}
+  .tier:first-of-type{border-top:none;padding-top:4px}
+  .tier .tnum{flex-shrink:0;width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff}
+  .tier h4{font-size:14.5px;font-weight:800}
+  .tier p{font-size:13px;color:var(--ink-2);margin-top:2px}
+  .rulebox{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+  .rulebox h3{font-size:15px;font-weight:800;margin-bottom:10px}
+  .rule{display:flex;gap:10px;padding:8px 0;border-top:1px dashed #edf0f5;font-size:13.5px;color:var(--ink-2)}
+  .rule:first-of-type{border-top:none}
+  .rule .rk{flex-shrink:0;font-weight:800;color:var(--navy);font-size:12.5px;min-width:84px}
+
+  /* ── position cards ── */
+  .pos-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .pos{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:box-shadow .15s}
+  .pos:hover{box-shadow:0 4px 18px rgba(22,48,94,.08)}
+  .pos-head{padding:18px 22px 14px;cursor:pointer;display:flex;align-items:flex-start;gap:14px}
+  .avatar{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:#fff;flex-shrink:0}
+  .pos-head .nm{font-size:17px;font-weight:800}
+  .pos-head .rl{font-size:13px;font-weight:600;margin-top:1px}
+  .pos-head .ms{font-size:13px;color:var(--ink-2);margin-top:6px}
+  .pos-head .chev{margin-left:auto;color:var(--ink-3);font-size:13px;transition:transform .2s;flex-shrink:0;margin-top:4px}
+  .pos.open .chev{transform:rotate(180deg)}
+  .pos-body{display:none;padding:0 22px 20px;border-top:1px solid var(--line)}
+  .pos.open .pos-body{display:block}
+  .pos-body h4{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:700;margin:16px 0 8px}
+  .task-item{display:flex;gap:10px;padding:7px 0;border-top:1px dashed #edf0f5;font-size:13.5px}
+  .task-item:first-of-type{border-top:none}
+  .task-item .pri{flex-shrink:0;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:5px;height:fit-content;margin-top:2px}
+  .pri.p1{background:var(--red-soft);color:var(--red)}
+  .pri.p2{background:var(--amber-soft);color:var(--amber)}
+  .pri.p3{background:#eef1f5;color:var(--ink-2)}
+  .task-item .tx b{font-weight:700}
+  .task-item .tx .src{color:var(--ink-3);font-size:12px}
+  .kpi-row{display:flex;flex-wrap:wrap;gap:8px}
+  .kpi{background:var(--blue-soft);color:var(--navy);font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:8px}
+  .iface{font-size:13px;color:var(--ink-2)}
+  .iface b{font-weight:700;color:var(--ink)}
+  .newmark{font-size:10.5px;font-weight:800;color:var(--green);background:var(--green-soft);padding:2px 7px;border-radius:5px;margin-left:6px;vertical-align:1px}
+
+  /* ── matrix ── */
+  .matrix-wrap{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:10px;overflow-x:auto}
+  table.matrix{border-collapse:separate;border-spacing:0;width:100%;min-width:860px}
+  .matrix th,.matrix td{padding:10px 8px;text-align:center;font-size:13px;border-bottom:1px solid #eef1f6}
+  .matrix thead th{font-size:12.5px;font-weight:700;color:var(--ink-2);vertical-align:bottom;padding-bottom:12px;cursor:pointer;user-select:none}
+  .matrix thead th .thn{display:block;font-weight:800;color:var(--ink);font-size:13px}
+  .matrix thead th:hover{color:var(--navy)}
+  .matrix tbody th{text-align:left;font-weight:700;font-size:13px;color:var(--ink);padding-left:12px;min-width:190px}
+  .matrix tbody th .sub{display:block;font-weight:500;font-size:11.5px;color:var(--ink-3)}
+  .cell{display:inline-flex;align-items:center;justify-content:center;width:34px;height:26px;border-radius:7px;font-size:11.5px;font-weight:800}
+  .c-R{background:var(--navy);color:#fff}
+  .c-A{background:var(--blue-soft);color:var(--blue);border:1.5px solid var(--blue)}
+  .c-S{background:#eef1f5;color:var(--ink-2)}
+  .c-C{background:#fff;color:var(--ink-3);border:1.5px dashed #cdd6e3}
+  .legend{display:flex;flex-wrap:wrap;gap:16px;margin:14px 4px 4px;font-size:12.5px;color:var(--ink-2)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .matrix .dim{opacity:.18}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .chip{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--ink-2);cursor:pointer}
+  .chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+
+  /* ── milestone timeline ── */
+  .mile{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .mcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+  .mcard .q{font-size:12px;font-weight:800;color:var(--blue);letter-spacing:.06em;margin-bottom:8px}
+  .mcard li{font-size:13px;color:var(--ink-2);list-style:none;padding:4px 0 4px 14px;position:relative}
+  .mcard li::before{content:"";position:absolute;left:0;top:12px;width:5px;height:5px;border-radius:50%;background:var(--blue);opacity:.6}
+
+  /* ── hiring / gaps ── */
+  .hire{background:var(--card);border:1px dashed #c3cede;border-radius:var(--radius);padding:20px 22px}
+  .hire h3{font-size:15px;font-weight:800;margin-bottom:4px}
+  .hire p{font-size:13px;color:var(--ink-2)}
+  .hire .when{font-size:12px;font-weight:700;display:inline-block;padding:2px 9px;border-radius:99px;margin-bottom:10px}
+  .w-now{color:var(--red);background:var(--red-soft)}
+  .w-soon{color:var(--amber);background:var(--amber-soft)}
+  .w-later{color:var(--ink-2);background:#eef1f5}
+  .hire .cover{margin-top:10px;padding-top:8px;border-top:1px dashed #e6ebf2;font-size:12.5px;color:var(--ink-3)}
+  .hire .cover b{color:var(--ink-2)}
+
+  .note{background:var(--slate-soft);border-radius:12px;padding:14px 18px;font-size:13px;color:var(--slate);margin-top:18px}
+  .note b{font-weight:700}
+  .changelog{background:var(--green-soft);border-radius:12px;padding:14px 18px;font-size:13px;color:var(--green);margin-top:16px}
+  .changelog b{font-weight:800}
+  footer{color:var(--ink-3);font-size:12.5px;text-align:center;padding-top:20px;border-top:1px solid var(--line)}
+
+  /* ── edit mode ── */
+  .edit-toolbar{position:fixed;bottom:22px;right:22px;z-index:99;display:flex;gap:8px;align-items:center}
+  .ebtn{border:none;border-radius:99px;padding:11px 18px;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(22,48,94,.22);font-family:inherit}
+  .ebtn.primary{background:var(--navy);color:#fff}
+  .ebtn.ghost{background:#fff;color:var(--ink-2);border:1.5px solid var(--line)}
+  body.editing .ebtn.primary{background:var(--green)}
+  .edit-hint{position:fixed;bottom:74px;right:22px;z-index:99;background:var(--navy);color:#fff;font-size:12px;padding:8px 14px;border-radius:10px;display:none;max-width:280px;box-shadow:0 4px 16px rgba(22,48,94,.25)}
+  body.editing .edit-hint{display:block}
+  body.editing [contenteditable="true"]{outline:1.5px dashed rgba(43,92,217,.45);outline-offset:4px;border-radius:4px}
+  body.editing [contenteditable="true"]:hover{outline-color:var(--blue)}
+  body.editing [contenteditable="true"]:focus{outline:2px solid var(--blue);background:rgba(234,240,253,.35)}
+  .edit-saved{position:fixed;bottom:74px;right:22px;z-index:99;background:var(--green);color:#fff;font-size:12.5px;font-weight:700;padding:8px 16px;border-radius:10px;display:none}
+
+  @media(max-width:900px){
+    .hero-stats,.grid4,.mile{grid-template-columns:repeat(2,1fr)}
+    .grid2,.grid3,.grid-strat,.pos-grid,.org-pillars,.agency-grid{grid-template-columns:1fr}
+    .flow-row{flex-direction:column}
+    .farrow{transform:rotate(90deg);justify-content:center;padding:4px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Veloworks · Team Builder · 2026</div>
+    <h1>벨로웍스 팀 빌더 — 조직 설계 템플릿<span class="vtag">v1.4</span></h1>
+    <p class="sub">IR 덱의 실행 전략에서 도출한 업무를 7인 + 채용 1 + 대행 네트워크 체제에 분배한 설계안입니다.
+    v1.4: <b>4개 보고 체인 기준 매트릭스 조직도 확정 — ① 건웅→남호→세희 ② 건웅→남호→일주→민석 ③ 건웅→동하→일주→세희
+    ④ 건웅→동하→민석→마케팅 실무자→어예담 · 대행 네트워크는 조직 밖 별도 구분 · 어예담 = 대행 브랜드 콘텐츠 관장</b>.</p>
+    <div class="hero-stats">
+      <div class="hstat"><div class="k">2026 매출 목표</div><div class="v">78~85억</div><div class="d">2025 26.1억 → 약 3배 도약</div></div>
+      <div class="hstat"><div class="k">핵심 확정 물량</div><div class="v">SEJ 55~60억</div><div class="d">Qoo10 Pick 하반기 · 계약 완료</div></div>
+      <div class="hstat"><div class="k">실행 체제</div><div class="v">7명 +1 채용</div><div class="d">마케팅 실무 풀타임 채용 + 대행 증폭</div></div>
+      <div class="hstat"><div class="k">라운드 증명 마일스톤</div><div class="v">3가지</div><div class="d">일본 법인 · SEJ 전개 · 브랜드 6개</div></div>
+    </div>
+  </div>
+</header>
+
+<nav id="topnav">
+  <div class="wrap">
+    <a href="#purpose" class="on">방향성 · 목적</a>
+    <a href="#strategy">전략 → 업무 맵</a>
+    <a href="#org">조직 구조</a>
+    <a href="#agency">대행 거버넌스</a>
+    <a href="#positions">포지션 카드</a>
+    <a href="#matrix">R&R 매트릭스</a>
+    <a href="#roadmap">분기 로드맵</a>
+    <a href="#hiring">인력 갭 분석</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ════════ 1. 방향성 · 목적 ════════ -->
+<section id="purpose">
+  <div class="sec-label">01 · Direction &amp; Purpose</div>
+  <h2>2026년, 이 팀은 무엇을 증명하는가</h2>
+  <p class="sec-desc">팀 빌딩의 기준은 "누가 있는가"가 아니라 "무엇을 완수해야 하는가"입니다. IR에서 약속한 아래 목적이 모든 포지션 설계의 출발점입니다.</p>
+
+  <div class="mission">
+    <div class="m1">MISSION</div>
+    <div class="m2">Aggregate Brands, Activate Markets.</div>
+    <div class="m3">가능성 있는 브랜드를 데이터로 선별하고, 일본 온·오프라인에서 매출로 증명하는 유통 플랫폼 &amp; 브랜드 빌더.
+    흑자 구조 위에서 매년 배수 성장하는 조직을 만듭니다.</div>
+  </div>
+
+  <div class="grid4">
+    <div class="pcard"><div class="num">1</div><h3>매출 78~85억 달성</h3><p>SEJ Qoo10 Pick 하반기 55~60억(계약 완료) + Connected Commerce 약 20억(협의 확정 단계) + 브랜드 독점 유통 초기 3~5억. 확정 물량의 <b>완수</b>가 최우선 과제.</p></div>
+    <div class="pcard"><div class="num">2</div><h3>일본 유통 인프라 완성</h3><p>일본 법인 설립 + 상사 코드 가동, 아라타·이토추 MOU 체결. 벤더 병목을 제거해 마진 15~18% → 20~25%로 전환하는 구조적 과제.</p></div>
+    <div class="pcard"><div class="num">3</div><h3>브랜드 포트폴리오 6개 체제</h3><p>그레이딩 엔진(1.0 → 2.0 고도화) 기반 소싱으로 독점권 브랜드를 확보하고, 온라인 검증 → 오프라인 성장의 플레이북을 6개 브랜드에 복제.</p></div>
+    <div class="pcard"><div class="num">4</div><h3>다음 라운드 · IPO 기반</h3><p>위 3개 마일스톤 증명으로 다음 라운드 밸류에이션 재평가. 2027 H2 외부감사 시작에 대비한 재무·지분 구조 정비 착수.</p></div>
+  </div>
+
+  <div class="changelog"><b>조직 원칙 (v1.2):</b> 소수 정예 인하우스는 "판단"(플랜·딜·계약·성과 책임)에 집중하고, 고객사 브랜드 콘텐츠의 "실행량"은 이미 가동 중인 대행 네트워크(큐텐 운영·시딩·디자인)로 증폭한다. 인하우스는 대행이 대체할 수 없는 일 — 그리고 <b>대행을 움직이는 일</b> — 만 한다.</div>
+</section>
+
+<!-- ════════ 2. 전략 → 업무 맵 ════════ -->
+<section id="strategy">
+  <div class="sec-label">02 · Strategy → Task Map</div>
+  <h2>IR 전략에서 도출한 실행 업무</h2>
+  <p class="sec-desc">IR 덱의 5대 전략 축 + 재무 트랙에서 팀이 실제로 수행해야 하는 업무를 추출했습니다. 각 카드 하단은 해당 트랙의 주관·책임자입니다.</p>
+
+  <div class="grid-strat">
+    <div class="strat" data-owners="이일주,김민석,김남호,김건웅" style="color:var(--rose)">
+      <span class="tag" style="background:var(--rose-soft);color:var(--rose)">EDGE 1 · Brand Sourcing</span>
+      <h3 style="color:var(--ink)">데이터 기반 브랜드 소싱 · 독점권</h3>
+      <ul>
+        <li>세일즈 발 채널 수요 + 그레이딩 발 데이터 소싱, 투트랙 인테이크</li>
+        <li>자체 DB(Qoo10 판매·SEJ 매대·행동 로그) 기반 A~F 그레이딩 운영</li>
+        <li>유망 브랜드 독점·총판 계약 협상 및 클로징</li>
+        <li>브랜드 포트폴리오 6개 체제 온보딩 → AM 인계</li>
+      </ul>
+      <div class="owner">주관 <b>이일주</b> · 채널 수요 <b>김남호</b> · 최종 승인 <b>김건웅</b></div>
+    </div>
+
+    <div class="strat" data-owners="김동하,어예담,김민석,신규" style="color:var(--blue)">
+      <span class="tag" style="background:var(--blue-soft);color:var(--blue)">EDGE 2 · Online Proof</span>
+      <h3 style="color:var(--ink)">온/오프 통합 마케팅 플랜 · 온라인 검증</h3>
+      <ul>
+        <li>온/오프라인 통합 마케팅 플랜 수립 — COO 직접 주도</li>
+        <li>고객사(포트폴리오 브랜드) 마케팅 콘텐츠 — 대행 네트워크로 실행</li>
+        <li>Qoo10 JP 본진 → 틱톡샵 증폭 → Amazon JP·자사몰 다변화</li>
+        <li>검증 프로세스 4단계: 전략 수립 → 현지화 운영 → 팬덤 구축 → 성과관리</li>
+      </ul>
+      <div class="owner">플랜 <b>김동하</b> · 대행 창구 <b>신규 채용</b> · 브랜드 성과 <b>김민석</b> · 보조 <b>어예담</b></div>
+    </div>
+
+    <div class="strat" data-owners="김남호,김건웅,신세희" style="color:var(--green)">
+      <span class="tag" style="background:var(--green-soft);color:var(--green)">EDGE 3 · Offline Growth</span>
+      <h3 style="color:var(--ink)">오프라인 세일즈 · 채널 확장</h3>
+      <ul>
+        <li>SEJ 본전개 계약 물량 55~60억 전개 완수 (2026 최우선)</li>
+        <li>패밀리마트 진입 준비, 로프트 유지·플라자 타깃 서칭</li>
+        <li>준버라이어티(도쿄핸즈·쇼인·로즈마리·아인즈&amp;토르페) 개척</li>
+        <li>GMS·드럭스토어(웰시아·마츠키요·스기·츠루하·돈키호테) 확장 — 12,000 → 30,000 점포</li>
+      </ul>
+      <div class="owner">수주 <b>김남호</b> · 실행 오너 <b>신세희</b> · 총괄(직속) <b>김건웅</b></div>
+    </div>
+
+    <div class="strat" data-owners="김건웅,신세희,김남호" style="color:var(--violet)">
+      <span class="tag" style="background:var(--violet-soft);color:var(--violet)">EDGE 4 · Japan Entity</span>
+      <h3 style="color:var(--ink)">일본 법인 · 상사 파트너십</h3>
+      <ul>
+        <li>일본 법인 설립 및 상사 코드 가동</li>
+        <li>아라타·이토추 MOU 체결 → 협업 창구 운영</li>
+        <li>약기법(화장품 규제) 운영 역량 내재화 → 직접 수입판매 전환</li>
+        <li>벤더 병목 제거로 마진 15~18% → 20~25% 개선</li>
+      </ul>
+      <div class="owner">주관 <b>김건웅</b> · 실무 <b>신세희</b> · 상사 협업 <b>김남호</b></div>
+    </div>
+
+    <div class="strat" data-owners="김건웅,김남호,이일주" style="color:var(--teal)">
+      <span class="tag" style="background:var(--teal-soft);color:var(--teal)">EDGE 5 · Global Expansion</span>
+      <h3 style="color:var(--ink)">한·중·일 삼각 구조</h3>
+      <ul>
+        <li>KR→JP 본류 파이프라인 확장 (tiptoe·teo&amp;the 검증 완료 플레이북 복제)</li>
+        <li>CN→JP 중국 브랜드 일본 진출 파일럿 (틱톡샵 = 더우인 검증 브랜드 접점)</li>
+        <li>JP→KR 통로 설계 — 2027~ 삼각 구조 가동 준비</li>
+        <li>거래 데이터 축적 → 소싱·실행 정확도 개선 루프</li>
+      </ul>
+      <div class="owner">주관 <b>김건웅</b> · 채널 <b>김남호</b> · 브랜드 <b>이일주</b></div>
+    </div>
+
+    <div class="strat" data-owners="김건웅,김동하" style="color:var(--slate)">
+      <span class="tag" style="background:var(--slate-soft);color:var(--slate)">Finance · IPO Track</span>
+      <h3 style="color:var(--ink)">투자 · 재무 · IPO 준비</h3>
+      <ul>
+        <li>8억 라운드(최대 10억) 클로징 및 투자자 커뮤니케이션</li>
+        <li>Use of Funds 집행 관리 (법인·독점권·데이터 인프라·CN→JP·예비)</li>
+        <li>전략적 M&amp;A · 대형 독점권 딜 기회 대응</li>
+        <li>2027 H2 외부감사 대비 — 연결재무제표·지분 구조 정비 착수</li>
+      </ul>
+      <div class="owner">주관 <b>김건웅</b> · 집행 관리 <b>김동하</b> · <span class="badge b-warn">전담 재무 인력 부재 — §08</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 3. 조직 구조 ════════ -->
+<section id="org">
+  <div class="sec-label">03 · Org Structure <span class="badge b-new">v1.4 확정 체인</span></div>
+  <h2>매트릭스 조직 구조 — 4개 보고 체인</h2>
+  <p class="sec-desc">확정된 보고 체인 4개를 그대로 그렸습니다. 이일주·김민석·신세희는 두 라인에 걸치는 매트릭스 포지션이며(실선 = 보고/디렉션, 점선 화살표 = 업무 인계 흐름),
+  대행 네트워크는 조직 트리 밖 <b>외부 파트너로 별도 구분</b>됩니다. 창구는 마케팅 실무자 한 명입니다.</p>
+
+  <div class="pillar" style="margin-bottom:18px;padding:18px 14px">
+    <svg viewBox="0 0 1200 690" style="width:100%;height:auto;display:block" font-family="inherit">
+      <defs>
+        <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#8492a6"/>
+        </marker>
+      </defs>
+      <!-- reporting lines -->
+      <path d="M600,84 L600,118 L330,118 L330,150" stroke="#0e7a4f" stroke-width="2.5" fill="none"/>
+      <path d="M600,84 L600,118 L870,118 L870,150" stroke="#2b5cd9" stroke-width="2.5" fill="none"/>
+      <path d="M330,210 L330,268 L170,268 L170,322" stroke="#0e7a4f" stroke-width="2.5" fill="none"/>
+      <path d="M330,210 L330,268 L540,268 L540,322" stroke="#0e7a4f" stroke-width="2.5" fill="none"/>
+      <path d="M870,210 L870,268 L600,268 L600,322" stroke="#2b5cd9" stroke-width="2.5" fill="none"/>
+      <path d="M870,210 L870,322" stroke="#2b5cd9" stroke-width="2.5" fill="none"/>
+      <path d="M870,382 L870,452" stroke="#2b5cd9" stroke-width="2.5" fill="none"/>
+      <path d="M870,512 L870,582" stroke="#2b5cd9" stroke-width="2.5" fill="none"/>
+      <!-- handoff flows (dashed) -->
+      <path d="M685,352 L752,352" stroke="#8492a6" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#arw)"/>
+      <text x="718" y="343" text-anchor="middle" font-size="11" fill="#8492a6" font-weight="600">온보딩 인계</text>
+      <path d="M455,352 L288,352" stroke="#8492a6" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#arw)"/>
+      <text x="372" y="343" text-anchor="middle" font-size="11" fill="#8492a6" font-weight="600">계약 브랜드 실행 인계</text>
+      <!-- external agency link -->
+      <path d="M752,481 L610,481 L610,540" stroke="#b3382c" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#arw)"/>
+      <text x="676" y="472" text-anchor="middle" font-size="11" fill="#b3382c" font-weight="700">단일 창구 · 발주/검수</text>
+
+      <!-- CEO -->
+      <g>
+        <rect x="450" y="24" width="300" height="60" rx="14" fill="#16305e"/>
+        <text x="600" y="50" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">김건웅 · CEO</text>
+        <text x="600" y="70" text-anchor="middle" font-size="11.5" fill="#b7c7e6">전사 총괄 — 딜 · 법인 · 투자 · 전 라인 최종 의사결정</text>
+      </g>
+      <!-- 김남호 -->
+      <g>
+        <rect x="220" y="150" width="220" height="60" rx="12" fill="#fff" stroke="#0e7a4f" stroke-width="2"/>
+        <text x="330" y="176" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1a2233">김남호 · 세일즈 리드</text>
+        <text x="330" y="196" text-anchor="middle" font-size="11" fill="#4a5568">오프라인 채널 · 파트너 세일즈</text>
+      </g>
+      <!-- 김동하 -->
+      <g>
+        <rect x="760" y="150" width="220" height="60" rx="12" fill="#fff" stroke="#2b5cd9" stroke-width="2"/>
+        <text x="870" y="176" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1a2233">김동하 · COO</text>
+        <text x="870" y="196" text-anchor="middle" font-size="11" fill="#4a5568">마케팅 플랜 · 데이터 · 운영 시스템</text>
+      </g>
+      <!-- 신세희 -->
+      <g>
+        <rect x="60" y="322" width="228" height="60" rx="12" fill="#fff" stroke="#3d5570" stroke-width="2"/>
+        <text x="174" y="345" text-anchor="middle" font-size="14" font-weight="800" fill="#1a2233">신세희 · 시니어 오퍼레이터</text>
+        <text x="174" y="364" text-anchor="middle" font-size="10.5" fill="#4a5568">세일즈 실행 오너 · SEJ 전개 · 물류/통관/약기법</text>
+      </g>
+      <!-- 이일주 -->
+      <g>
+        <rect x="455" y="322" width="230" height="60" rx="12" fill="#fff" stroke="#a83a6b" stroke-width="2"/>
+        <text x="570" y="345" text-anchor="middle" font-size="14" font-weight="800" fill="#1a2233">이일주 · 브랜드 AE</text>
+        <text x="570" y="364" text-anchor="middle" font-size="10.5" fill="#4a5568">소싱 · 독점권 계약 (남호+동하 듀얼 라인)</text>
+      </g>
+      <!-- 김민석 -->
+      <g>
+        <rect x="752" y="322" width="236" height="60" rx="12" fill="#fff" stroke="#0b6e6e" stroke-width="2"/>
+        <text x="870" y="345" text-anchor="middle" font-size="14" font-weight="800" fill="#1a2233">김민석 · 브랜드 AM</text>
+        <text x="870" y="364" text-anchor="middle" font-size="10.5" fill="#4a5568">브랜드 운영 · 성과 관리 · 마케팅 라인 관리</text>
+      </g>
+      <!-- 마케팅 실무자 -->
+      <g>
+        <rect x="752" y="452" width="236" height="60" rx="12" fill="#fdecea" stroke="#b3382c" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="870" y="475" text-anchor="middle" font-size="14" font-weight="800" fill="#b3382c">(채용) 마케팅 실무자</text>
+        <text x="870" y="494" text-anchor="middle" font-size="10.5" fill="#4a5568">대행 컨트롤타워 · 브랜드 콘텐츠 실행 창구</text>
+      </g>
+      <!-- 어예담 -->
+      <g>
+        <rect x="752" y="582" width="236" height="60" rx="12" fill="#fff" stroke="#7a5bd0" stroke-width="2"/>
+        <text x="870" y="605" text-anchor="middle" font-size="14" font-weight="800" fill="#1a2233">어예담 · 매니저 (파트타임)</text>
+        <text x="870" y="624" text-anchor="middle" font-size="10.5" fill="#4a5568">대행 브랜드 콘텐츠 관장 — 검수 · 취합 · 운영 보조</text>
+      </g>
+      <!-- 대행 네트워크 (외부 · 별도) -->
+      <g>
+        <rect x="440" y="540" width="260" height="102" rx="14" fill="#f5f7fa" stroke="#b3382c" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <text x="570" y="565" text-anchor="middle" font-size="12.5" font-weight="800" fill="#b3382c">대행 네트워크 — 외부 · 별도 구분</text>
+        <text x="570" y="586" text-anchor="middle" font-size="10.5" fill="#4a5568">큐텐 운영 : 벡터컴 · 제이펀</text>
+        <text x="570" y="604" text-anchor="middle" font-size="10.5" fill="#4a5568">시딩 : 제이슈어 · 하루크리에이터 · 상상인터내셔널</text>
+        <text x="570" y="622" text-anchor="middle" font-size="10.5" fill="#4a5568">디자인 : ABBG팀</text>
+      </g>
+      <!-- legend -->
+      <g font-size="11" fill="#4a5568">
+        <line x1="66" y1="640" x2="98" y2="640" stroke="#0e7a4f" stroke-width="2.5"/><text x="104" y="644">세일즈 라인 (김남호)</text>
+        <line x1="66" y1="662" x2="98" y2="662" stroke="#2b5cd9" stroke-width="2.5"/><text x="104" y="666">마케팅·운영 라인 (김동하)</text>
+        <line x1="240" y1="640" x2="272" y2="640" stroke="#8492a6" stroke-width="2" stroke-dasharray="5 4"/><text x="278" y="644">업무 인계 흐름</text>
+        <line x1="240" y1="662" x2="272" y2="662" stroke="#b3382c" stroke-width="2" stroke-dasharray="5 4"/><text x="278" y="666">외부 대행 발주/검수 창구</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="flow">
+    <h3>브랜드 파이프라인 — 세일즈 → AE → AM (듀얼 디렉션)</h3>
+    <div class="flow-row">
+      <div class="fstep"><div class="fs1">INTAKE A · 세일즈 발</div><div class="fs2">김남호</div><div class="fs3">채널(SEJ·버라이어티·상사)에서 나온 브랜드/카테고리 수요를 AE에 전달</div></div>
+      <div class="farrow">→</div>
+      <div class="fstep" style="background:var(--rose-soft)"><div class="fs1" style="color:var(--rose)">계약 · 온보딩</div><div class="fs2">이일주 AE</div><div class="fs3">그레이딩 평가 → 독점/총판 계약 → 초도 물량·입점 설계 → 구조화 인계</div></div>
+      <div class="farrow">→</div>
+      <div class="fstep" style="background:var(--teal-soft)"><div class="fs1" style="color:var(--teal)">운영 · 성과</div><div class="fs2">김민석 AM</div><div class="fs3">브랜드 P&amp;L 운영 → 온·오프 성과 관리 → 성과 데이터를 그레이딩에 피드백</div></div>
+    </div>
+    <div class="flow-row" style="margin-top:10px">
+      <div class="fstep" style="background:#eef1f5"><div class="fs1" style="color:var(--ink-2)">INTAKE B · 데이터 발</div><div class="fs2">그레이딩 엔진 (김동하)</div><div class="fs3">채널 수요와 무관하게 데이터가 찾아낸 A/B등급 브랜드도 동일하게 AE로 수렴 — 소싱 독립성 유지</div></div>
+    </div>
+    <div class="fnote">※ 인테이크를 투트랙으로 두는 이유: AE가 세일즈 딜 지원 전담이 되면 IR의 핵심 차별점인 "데이터 기반 선점"이 약해집니다. 두 입구 모두 AE 한 곳으로 수렴시켜 계약 품질 기준은 단일하게 유지합니다.</div>
+  </div>
+
+  <div class="note"><b>v1.4 확정 체인 읽는 법:</b> ① 건웅→남호→세희 (세일즈 수주→실행) ② 건웅→남호→일주→민석 (채널 수요→계약→브랜드 운영)
+  ③ 건웅→동하→일주→세희 (데이터·마케팅 디렉션→계약→실행 인계) ④ 건웅→동하→민석→마케팅 실무자→어예담 (플랜→브랜드→대행 창구→콘텐츠 관장).
+  이일주(남호+동하)·김민석(일주 인계+동하 직속)·신세희(남호 직속+일주 인계)는 매트릭스 포지션이며, 우선순위 충돌 시 판정자는 CEO입니다.
+  대행 네트워크는 조직 밖 외부 파트너로, 접점은 마케팅 실무자 단일 창구입니다.</div>
+</section>
+
+<!-- ════════ 4. 대행 거버넌스 ════════ -->
+<section id="agency">
+  <div class="sec-label">04 · Agency Governance <span class="badge b-new">v1.2 실제 벤더 반영</span></div>
+  <h2>대행(대대행) 관리 구조 — 이 팀들을 움직이는 사람</h2>
+  <p class="sec-desc">대행이 실행하는 콘텐츠는 벨로웍스 자체 브랜딩이 아니라 <b>고객사(포트폴리오 브랜드)의 마케팅 콘텐츠</b>입니다.
+  기능별 대행 3축이 이미 가동 중이므로, 문제는 "누가 대행을 하느냐"가 아니라 <b>"누가 대행을 움직이느냐"</b> — 답은 신규 채용하는 마케팅 실무자를 단일 창구로 세우는 것입니다.</p>
+
+  <div class="grid3" style="margin-bottom:18px">
+    <div class="pcard" style="border-top:3px solid var(--blue)"><h3 style="font-size:14.5px">큐텐 운영</h3><p style="font-weight:700;color:var(--ink)">벡터컴 · 제이펀</p><p style="margin-top:4px">스토어 운영·프로모션 세팅·메가와리 대응. 브랜드 매출과 직결 — 발주 우선순위는 브랜드 P&amp;L 기준(AM 협의).</p></div>
+    <div class="pcard" style="border-top:3px solid var(--rose)"><h3 style="font-size:14.5px">인플루언서 시딩</h3><p style="font-weight:700;color:var(--ink)">제이슈어 · 하루크리에이터 · 상상인터내셔널</p><p style="margin-top:4px">브랜드 맞춤 인플루언서 섭외·시딩·틱톡 바이럴. 3사 경쟁 구도 유지 — 캠페인별 성과 비교로 물량 배분.</p></div>
+    <div class="pcard" style="border-top:3px solid var(--violet)"><h3 style="font-size:14.5px">디자인</h3><p style="font-weight:700;color:var(--ink)">ABBG팀</p><p style="margin-top:4px">고객사 브랜드별 상세페이지·배너·콘텐츠 디자인. 브랜드 톤 가드 검수 필수 — 검수 게이트 없이 발행 금지.</p></div>
+  </div>
+
+  <div class="agency-grid">
+    <div class="rulebox">
+      <h3>관리 체계 — 누가 무엇을 결정하는가</h3>
+      <div class="tier">
+        <div class="tnum" style="background:var(--blue)">1</div>
+        <div><h4>김동하 COO — 플랜 · 예산 · 대행 선정/평가</h4>
+        <p>온/오프 통합 마케팅 플랜에서 각 대행에 맡길 범위 결정, 벡터컴 vs 제이펀·시딩 3사 등 대행 선정과 물량 배분 승인, 분기 성과 평가와 교체 판단.</p></div>
+      </div>
+      <div class="tier">
+        <div class="tnum" style="background:var(--teal)">2</div>
+        <div><h4>김민석 AM — 브랜드 지휘 · 마케팅 라인 관리 <span class="newmark">v1.4</span></h4>
+        <p>마케팅 실무자의 직속 상급(체인 ④). 콘텐츠가 대행 브랜드의 것이므로 브랜드별 발주 우선순위를 브랜드 P&amp;L 기준으로 정하고, 대행 산출물의 매출·전환 기여를 검증해 브랜드사 리포트에 반영.</p></div>
+      </div>
+      <div class="tier">
+        <div class="tnum" style="background:var(--red)">3</div>
+        <div><h4>(채용) 마케팅 실무자 — 대행 컨트롤타워 <span class="badge b-warn">채용 확정</span></h4>
+        <p>3개 기능 대행(운영·시딩·디자인)의 <b>단일 창구</b>. 표준 브리프 발주, 일정·산출물 관리, 품질 검수, 주간 성과 취합. 채용 전까지는 김동하 임시 겸무 + 어예담 보조.</p></div>
+      </div>
+      <div class="tier">
+        <div class="tnum" style="background:#7a5bd0">4</div>
+        <div><h4>어예담 매니저 (파트타임) — 대행 브랜드 콘텐츠 관장 보조 <span class="newmark">v1.4</span></h4>
+        <p>벨로웍스 자체 콘텐츠가 아니라 <b>대행이 만드는 브랜드 콘텐츠를 관장</b>: 1차 검수 스크리닝, 리포트 취합, 콘텐츠 캘린더 관리. 승인·협상 권한이 필요한 업무는 배정하지 않습니다.</p></div>
+      </div>
+    </div>
+
+    <div class="rulebox">
+      <h3>운영 룰 (템플릿 — 계약 시 확정)</h3>
+      <div class="rule"><span class="rk">단일 창구</span>대행별 담당자 분산 금지 — 3개 기능 대행 모두 마케팅 실무자(채용 전 김동하) 한 명을 창구로. 대행이 여러 명에게 지시받는 순간 품질·비용 통제가 무너집니다.</div>
+      <div class="rule"><span class="rk">브리프</span>모든 발주는 표준 브리프로만 — 구두 발주 금지. 브랜드명·플랜 근거(COO 승인 번호)·KPI 명기.</div>
+      <div class="rule"><span class="rk">리포트</span>대행 주간 리포트 취합(실무자·어예담 보조) → 월간 COO 리뷰 → 브랜드 P&amp;L 반영(김민석).</div>
+      <div class="rule"><span class="rk">경쟁 구도</span>시딩 3사(제이슈어·하루·상상)와 운영 2사(벡터컴·제이펀)는 캠페인별 성과 비교로 물량 배분 — 단일 의존 방지.</div>
+      <div class="rule"><span class="rk">KPI 연동</span>대행 계약에 브랜드별 KPI(매출 기여·CPA·콘텐츠 성과) 명시. 2개 분기 연속 미달 시 교체 검토.</div>
+      <div class="rule"><span class="rk">데이터 소유</span>스토어 계정·광고 계정·크리에이티브 원본·고객 데이터의 소유권은 벨로웍스 — 대행 교체 시에도 자산 유지.</div>
+      <div class="rule"><span class="rk">인하우스 경계</span>플랜·브랜드 전략·성과 판단·고객사 커뮤니케이션은 인하우스 고정. 운영 실무·시딩·제작은 대행.</div>
+    </div>
+  </div>
+  <div class="note"><b>왜 "움직이는 사람"이 신규 실무자여야 하는가:</b> 어예담 매니저는 파트타임이라 5개 대행사의 데일리 창구를 감당할 수 없고,
+  COO가 직접 하면 마케팅 플랜(v1.1에서 격상된 핵심 업무)이 잠식되며, AM에게 붙이면 브랜드 운영과 대행 관리가 한 사람에 몰립니다.
+  "대행을 움직이는 것" 자체가 풀타임 업무이므로, 이 역할 정의 그대로 채용하는 것이 가장 빠른 해법입니다.</div>
+</section>
+
+<!-- ════════ 5. 포지션 카드 ════════ -->
+<section id="positions">
+  <div class="sec-label">05 · Position Cards</div>
+  <h2>포지션별 미션 · 핵심 업무 · KPI</h2>
+  <p class="sec-desc">카드를 클릭하면 상세 업무가 펼쳐집니다. 우선순위: <span class="badge" style="background:var(--red-soft);color:var(--red)">P1 확정 물량·계약 기반</span> <span class="badge" style="background:var(--amber-soft);color:var(--amber)">P2 협의·확장 단계</span> <span class="badge b-goal">P3 목표·준비 단계</span> · <span class="newmark">v1.1</span> 표시는 이번 개편 변경분</p>
+
+  <div class="pos-grid" id="posGrid">
+
+    <!-- CEO -->
+    <div class="pos open">
+      <div class="pos-head" onclick="togglePos(this)">
+        <div class="avatar" style="background:var(--navy)">건</div>
+        <div>
+          <div class="nm">김건웅 <span class="badge b-fixed">CEO</span></div>
+          <div class="rl" style="color:var(--navy)">최고경영자 · 전사 단일 트리 총괄 <span class="newmark">v1.3</span></div>
+          <div class="ms">회사의 구조를 바꾸는 딜(자본·법인·독점권)을 클로징하고, 세일즈 라인 직할 + COO 영역 공동 관장으로 전사를 하나의 트리로 이끈다.</div>
+        </div>
+        <div class="chev">▼</div>
+      </div>
+      <div class="pos-body">
+        <h4>핵심 업무</h4>
+        <div class="task-item"><span class="pri p1">P1</span><div class="tx"><b>오프라인 세일즈 총괄</b> — 김남호(+신세희 실행 라인) 직속 관리, SEJ·상사·대형 채널 딜 의사결정 <div class="src">← Edge 3 · 보고라인 개편</div></div></div>
+        <div class="task-item"><span class="pri p1">P1</span><div class="tx"><b>COO 영역 공동 관장</b><span class="newmark">v1.3</span> — 마케팅 플랜·데이터·대행 예산의 주요 의사결정을 김동하와 공동 리뷰, AE 듀얼 디렉션 충돌 시 최종 판정 <div class="src">← 조직 일원화</div></div></div>
+        <div class="task-item"><span class="pri p1">P1</span><div class="tx"><b>8억 투자 라운드 클로징</b> — IR 피칭, 투자자 커뮤니케이션, Upsize(~10억) 옵션 판단 <div class="src">← Use of Funds</div></div></div>
+        <div class="task-item"><span class="pri p1">P1</span><div class="tx"><b>일본 법인 설립 총괄 · 아라타/이토추 MOU 체결</b> — 상사 코드 가동, 파트너십 조건 협상 <div class="src">← Edge 4</div></div></div>
+        <div class="task-item"><span class="pri p2">P2</span><div class="tx"><b>브랜드 독점권·지분·M&amp;A 딜 리드</b> — AE 계약의 최종 승인, 대형 독점권·M&amp;A 대응 <div class="src">← Use of Funds</div></div></div>
+        <div class="task-item"><span class="pri p2">P2</span><div class="tx"><b>CN→JP 파이프라인 오픈</b> — 중국 브랜드 파트너 발굴, 파일럿 딜 소싱 <div class="src">← Edge 5</div></div></div>
+        <div class="task-item"><span class="pri p3">P3</span><div class="tx"><b>IPO 준비 착수</b> — 2027 H2 외부감사 대비, 감사법인·지분구조 사전 정비 <div class="src">← Exit Strategy</div></div></div>
+        <h4>2026 KPI (제안)</h4>
+        <div class="kpi-row"><span class="kpi">라운드 클로징 8억+</span><span class="kpi">일본 법인 설립 완료</span><span class="kpi">상사 MOU 2건</span><span class="kpi">오프라인 매출 라인 75억+ 총괄</span></div>
+        <h4>협업 인터페이스</h4>
+        <p class="iface"><b>김남호</b> 주간 세일즈 직보고(신세희 실행 현황 포함) · <b>김동하</b>와 주간 경영 싱크 + COO 영역 공동 리뷰<span class="newmark">v1.3</span> · <b>이일주</b> 독점권 계약 최종 승인 · AE 듀얼 디렉션 우선순위 판정</p>
+      </div>
+    </div>
+
+    <!-- COO -->
+    <div class="pos open">
+      <div class="pos-head" onclick="togglePos(this)">
+        <div class="avatar" style="background:var(--blue)">동</div>
+        <div>
+          <div class="nm">김동하 <span class="badge b-fixed">COO</span></div>
+          <div class="rl" style="color:var(--blue)">최고운영책임자 · 온/오프 마케팅 플랜 총괄</div>
+          <div class="ms">온/오프라인 통합 마케팅 플랜을 직접 설계하고, 데이터 인프라와 전사 운영 시스템으로 실행을 뒷받침한다.</div>
+        </div>
+        <div class="chev">▼</div>
+      </div>
+      <div class="pos-body">
+        <h4>핵심 업무</h4>
+        <div class="task-item"><span class="pri p1">P1</span><div class="tx"><b>온/오프라인 통합 마케팅 플랜 수립</b><span class="newmark">v1.1</span> — 브랜드별 GTM 플랜, 채널 믹스, 검증 프로세스 4단계 설계, 오프라인 연계(SEJ·로프트 매대 × 온라인 캠페인) 플래닝 <div class="src">← Edge 2 · COO 주도로 격상</div></div></div>
+        <div class="task-item"><span class="pri p1">P1</span><div class="tx"><b>대행(대대행) 예산·KPI 승인 및 성과 평가</b><span class="newmark">v1.1</span> — 대행사 선정·계약·교체 판단, 월간 성과 리뷰 <div class="src">← §04 거버넌스 Tier 1</div></div></div>
+        <div class="task-item"><span class="pri p1">P1</span><div class="tx"><b>전사 실행 총괄</b> — 78~85억 목표의 트랙별 분해, 월간 목표·리스크 관리 (오프라인 세일즈 딜 판단은 CEO 라인) <div class="src">← Roadmap 2026 · 범위 조정 v1.1</div></div></div>
+        <div class="task-item"><span class="pri p2">P2</span><div class="tx"><b>그레이딩 2.0 · 데이터 인프라 고도화</b> — 커머스 데이터 파트너십, 온·오프 행동 데이터 통합, 데이터 발 소싱 인테이크 운영 <div class="src">← Use of Funds 1.5~2억</div></div></div>
+        <div class="task-item"><span class="pri p2">P2</span><div class="tx"><b>Use of Funds 집행 관리</b> — 5개 부문 예산 집행·모니터링, CEO 보고 <div class="src">← Use of Funds</div></div></div>
+        <div class="task-item"><span class="pri p3">P3</span><div class="tx"><b>조직·채용</b> — 인력 갭(§08) 해소 순서 설계, 일본 법인 인력 온보딩 <div class="src">← §08</div></div></div>
+        <h4>2026 KPI (제안)</h4>
+        <div class="kpi-row"><span class="kpi">브랜드별 마케팅 플랜 적중률(검증 통과율)</span><span class="kpi">대행 ROI(매출 기여/비용)</span><span class="kpi">그레이딩 2.0 런칭</span><span class="kpi">전사 매출 달성률</span></div>
+        <h4>협업 인터페이스</h4>
+        <p class="iface"><b>김민석</b> 직속 라인(민석→실무자→어예담으로 플랜 하달, 성과 리포트 수신)<span class="newmark">v1.4</span> · <b>이일주</b>에 소싱 데이터·마케팅 연계 디렉션(듀얼 라인 한 축) · <b>김건웅</b>과 주간 경영 싱크 + COO 영역 공동 관장 체제 · <b>김남호</b>와 매대·물량 정보 동기화</p>
+      </div>
+    </div>
+
+    <!-- 세일즈 리드 -->
+    <div class="pos">
+      <div class="pos-head" onclick="togglePos(this)">
+        <div class="avatar" style="background:var(--green)">남</div>
+        <div>
+          <div class="nm">김남호 <span class="badge b-fixed">세일즈 리드</span></div>
+          <div class="rl" style="color:var(--green)">오프라인 채널 · 파트너 세일즈 (CEO 직속 · 신세희 실행 라인 관리) <span class="newmark">v1.3</span></div>
+          <div class="ms">2026 매출의 몸통(SEJ 55~60억 + Connected Commerce 20억)을 책임진다. 수주는 김남호, 실행은 신세희 — 세일즈 라인 안에서 완결.</div>
+        </div>
+        <div class="chev">▼</div>
+      </div>
+      <div class="pos-body">
+        <h4>핵심 업무</h4>
+        <div class="task-item"><span class="pri p1">P1</span><div class="tx"><b>SEJ Qoo10 Pick 하반기 물량 55~60억 — 수주·채널 협상 총괄</b> — 발주·매대 조건 협의는 김남호, 전개 실행(스케줄·물류·점포 운영)은 신세희에 위임<span class="newmark">v1.3</span> <div class="src">← 계약 완료 물량 · 2026 최우선</div></div></div>
+        <div class="task-item"><span class="pri p1">P1</span><div class="tx"><b>신세희 실행 라인 관리</b><span class="newmark">v1.3</span> — 세일즈 실행(전개·운영·물류) 진행 관리 및 CEO 보고 <div class="src">← 조직 일원화</div></div></div>
+        <div class="task-item"><span class="pri p1">P1</span><div class="tx"><b>채널 수요 → AE 디렉션</b> — 채널 바이어가 원하는 브랜드/카테고리 수요를 구조화해 이일주 AE에 디렉션(듀얼 라인 한 축) <div class="src">← 브랜드 파이프라인</div></div></div>
+        <div class="task-item"><span class="pri p2">P2</span><div class="tx"><b>Connected Commerce 실행 파트너 세일즈 (~20억)</b> — 협의 확정 단계 → 계약 전환 <div class="src">← Roadmap 2026</div></div></div>
+        <div class="task-item"><span class="pri p2">P2</span><div class="tx"><b>패밀리마트 진입 · 버라이어티 확장</b> — CVS 2번째 채널, 로프트 유지·플라자 입점 협상 <div class="src">← Edge 3</div></div></div>
+        <div class="task-item"><span class="pri p3">P3</span><div class="tx"><b>준버라이어티·GMS/드럭스토어 개척</b> — 도쿄핸즈·쇼인·로즈마리·아인즈&amp;토르페, 웰시아·마츠키요·스기·츠루하·돈키호테 <div class="src">← Edge 3 · 확장 예정</div></div></div>
+        <div class="task-item"><span class="pri p3">P3</span><div class="tx"><b>상사 협업 실무 채널</b> — 아라타·이토추 MOU 이후 거래 실무 라인 구축 <div class="src">← Edge 4</div></div></div>
+        <h4>2026 KPI (제안)</h4>
+        <div class="kpi-row"><span class="kpi">SEJ 물량 전개율 100%</span><span class="kpi">Connected Commerce 20억 계약 전환</span><span class="kpi">신규 오프라인 채널 2개+</span><span class="kpi">AE 인테이크 전달 건수</span></div>
+        <h4>협업 인터페이스</h4>
+        <p class="iface"><b>김건웅</b> 주간 직보고 + 대형 딜 동행 · <b>신세희</b> 직속 실행 라인<span class="newmark">v1.3</span> · <b>이일주</b>에 채널 수요 디렉션 · <b>김동하</b>와 매대·물량 정보 동기화(마케팅 플랜 반영용)</p>
+      </div>
+    </div>
+
+    <!-- 브랜드 AE -->
+    <div class="pos">
+      <div class="pos-head" onclick="togglePos(this)">
+        <div class="avatar" style="background:var(--rose)">일</div>
+        <div>
+          <div class="nm">이일주 <span class="badge b-fixed">브랜드 AE</span></div>
+          <div class="rl" style="color:var(--rose)">소싱 · 독점권 계약 — 김남호 + 김동하 듀얼 디렉션 <span class="newmark">v1.3</span></div>
+          <div class="ms">김남호의 채널 수요와 김동하의 데이터 소싱·마케팅 연계, 양쪽 디렉션을 받아 "계약"으로 바꿔 AM에 넘긴다. 우선순위 충돌 시 판정은 CEO.</div>
+        </div>
+        <div class="chev">▼</div>
+      </div>
+      <div class="pos-body">
+        <h4>핵심 업무</h4>
+        <div class="task-item"><span class="pri p1">P1</span><div class="tx"><b>듀얼 디렉션 인테이크 운영</b><span class="newmark">v1.3</span> — 김남호 디렉션(채널 수요)과 김동하 디렉션(그레이딩 데이터·마케팅 연계)을 단일 계약 기준으로 수렴, 주간 우선순위는 양측 합의 → 미합의 시 CEO 판정 <div class="src">← 브랜드 파이프라인</div></div></div>
+        <div class="task-item"><span class="pri p1">P1</span><div class="tx"><b>독점·총판 계약 협상/클로징</b> — 브랜드 독점 유통 초기 3~5억 매출 라인 확보, CEO 최종 승인 상신 <div class="src">← Roadmap · Use of Funds 2~3억</div></div></div>
+        <div class="task-item"><span class="pri p2">P2</span><div class="tx"><b>브랜드 포트폴리오 6개 온보딩 → AM 인계</b><span class="newmark">v1.1</span> — 계약 조건·초도 물량·채널 입점 설계·브랜드 목표를 구조화 문서로 김민석 AM에 인계 <div class="src">← 라운드 마일스톤</div></div></div>
+        <div class="task-item"><span class="pri p2">P2</span><div class="tx"><b>그레이딩 평가 실무</b> — A~F 등급 평가 운영, 유망 브랜드 파이프라인 관리 <div class="src">← Edge 1</div></div></div>
+        <div class="task-item"><span class="pri p3">P3</span><div class="tx"><b>CN→JP 후보 브랜드 소싱 지원</b> — 더우인 검증 중국 브랜드 평가 <div class="src">← Edge 5</div></div></div>
+        <h4>2026 KPI (제안)</h4>
+        <div class="kpi-row"><span class="kpi">신규 독점권 계약 건수</span><span class="kpi">포트폴리오 6개 체제 완성</span><span class="kpi">인테이크→계약 전환율</span><span class="kpi">AM 인계 리드타임</span></div>
+        <h4>협업 인터페이스</h4>
+        <p class="iface"><b>김남호</b> 디렉션(채널 수요) + <b>김동하</b> 디렉션(데이터·마케팅) 동시 수신 · <b>김민석</b>에 온보딩 인계(체인 ②) · <b>신세희</b>에 계약 브랜드 실행 인계(체인 ③)<span class="newmark">v1.4</span> · <b>김건웅</b>에 계약 승인 상신 및 충돌 판정 요청</p>
+      </div>
+    </div>
+
+    <!-- 채용: 마케팅 실무자 -->
+    <div class="pos open" style="border-color:var(--red)">
+      <div class="pos-head" onclick="togglePos(this)">
+        <div class="avatar" style="background:var(--red)">+</div>
+        <div>
+          <div class="nm">(채용) 마케팅 실무자 <span class="badge b-warn">채용 확정 · 진행</span></div>
+          <div class="rl" style="color:var(--red)">대행 컨트롤타워 (김민석 AM 직속) <span class="newmark">v1.4</span></div>
+          <div class="ms">벡터컴/제이펀·시딩 3사·ABBG — 5개 대행 팀을 움직이는 단일 창구. 브랜드 P&amp;L(김민석)과 마케팅 플랜(김동하)을 대행 실행으로 번역한다.</div>
+        </div>
+        <div class="chev">▼</div>
+      </div>
+      <div class="pos-body">
+        <h4>핵심 업무 (JD 초안)</h4>
+        <div class="task-item"><span class="pri p1">P1</span><div class="tx"><b>대행 3축 단일 창구 운영</b> — 큐텐 운영(벡터컴/제이펀)·인플루언서 시딩(제이슈어/하루/상상)·디자인(ABBG) 표준 브리프 발주, 일정·산출물 관리 <div class="src">← §04 거버넌스 Tier 2</div></div></div>
+        <div class="task-item"><span class="pri p1">P1</span><div class="tx"><b>고객사 브랜드 콘텐츠 품질 게이트</b> — 브랜드 톤 가드 검수, 발행 승인 프로세스 운영 <div class="src">← Edge 2</div></div></div>
+        <div class="task-item"><span class="pri p2">P2</span><div class="tx"><b>대행 성과 취합·비교</b> — 주간 리포트 취합, 시딩 3사·운영 2사 캠페인별 성과 비교 데이터 작성(COO 물량 배분 판단 근거) <div class="src">← §04 운영 룰</div></div></div>
+        <div class="task-item"><span class="pri p2">P2</span><div class="tx"><b>틱톡샵·CRM 인하우스 실행</b> — 대행 범위 밖 코어 실행(캠페인 세팅, CRM 메시지) <div class="src">← Edge 2 · Layer 2</div></div></div>
+        <div class="task-item"><span class="pri p3">P3</span><div class="tx"><b>오프라인 연계 캠페인 실행</b> — COO 플랜에 따른 SEJ·로프트 O2O 콘텐츠 <div class="src">← Edge 2×3 연계</div></div></div>
+        <h4>채용 요건 (제안)</h4>
+        <div class="kpi-row"><span class="kpi">대행 관리 경험 (발주·검수)</span><span class="kpi">커머스 마케팅 실무 2년+</span><span class="kpi">일본어 커뮤니케이션 우대</span><span class="kpi">풀타임</span></div>
+        <h4>보고 라인 · 채용 전 임시 체제</h4>
+        <p class="iface">직속 <b>김민석 AM</b>(체인 ④), 플랜·예산은 <b>김동하</b> 승인, <b>어예담</b> 직속 보조<span class="newmark">v1.4</span> · 채용 전까지 김동하 임시 겸무 + 어예담 보조 — Q1 내 채용 권장.</p>
+      </div>
+    </div>
+
+    <!-- 마케팅 매니저 (파트타임) -->
+    <div class="pos">
+      <div class="pos-head" onclick="togglePos(this)">
+        <div class="avatar" style="background:#7a5bd0">예</div>
+        <div>
+          <div class="nm">어예담 <span class="badge b-fixed">매니저 · 파트타임</span></div>
+          <div class="rl" style="color:#6a4cc4">대행 브랜드 콘텐츠 관장 (마케팅 실무자 직속) <span class="newmark">v1.4</span></div>
+          <div class="ms">벨로웍스 자체 콘텐츠가 아니라, 대행이 만드는 브랜드 콘텐츠를 관장한다 — 검수·캘린더·취합. 승인·협상 업무는 배정하지 않는다.</div>
+        </div>
+        <div class="chev">▼</div>
+      </div>
+      <div class="pos-body">
+        <h4>핵심 업무</h4>
+        <div class="task-item"><span class="pri p1">P1</span><div class="tx"><b>대행 브랜드 콘텐츠 관장</b><span class="newmark">v1.4</span> — 대행(운영·시딩·디자인) 산출물의 1차 검수 스크리닝, 브랜드별 콘텐츠 캘린더 관리, 최종 승인은 실무자/AM <div class="src">← §04 거버넌스 Tier 4</div></div></div>
+        <div class="task-item"><span class="pri p2">P2</span><div class="tx"><b>SNS·커뮤니티 운영</b> — 브랜드 계정 게시·댓글·커뮤니티 관리 (정해진 캘린더 기반) <div class="src">← 고객 팬덤 구축 단계</div></div></div>
+        <div class="task-item"><span class="pri p2">P2</span><div class="tx"><b>대행 리포트 취합·정리</b> — 주간 리포트 수합, 템플릿 정리, 실무자에게 전달 <div class="src">← §04 운영 룰</div></div></div>
+        <div class="task-item"><span class="pri p3">P3</span><div class="tx"><b>리뷰·CS 모니터링</b> — Qoo10 리뷰·문의 모니터링, 이슈 발생 시 AM 에스컬레이션 <div class="src">← 운영 보조</div></div></div>
+        <h4>업무 설계 원칙</h4>
+        <div class="kpi-row"><span class="kpi">체크리스트화 가능한 업무만</span><span class="kpi">승인·협상 권한 불요</span><span class="kpi">근무시간 내 완결</span></div>
+        <h4>협업 인터페이스</h4>
+        <p class="iface">직속 <b>(채용) 마케팅 실무자</b>(체인 ④: 동하→민석→실무자→어예담)<span class="newmark">v1.4</span> · <b>김민석</b>에 리뷰·CS 이슈 에스컬레이션 · 채용 전까지는 <b>김동하</b> 직보조</p>
+      </div>
+    </div>
+
+    <!-- 브랜드 AM -->
+    <div class="pos">
+      <div class="pos-head" onclick="togglePos(this)">
+        <div class="avatar" style="background:var(--teal)">민</div>
+        <div>
+          <div class="nm">김민석 <span class="badge b-fixed">브랜드 AM</span></div>
+          <div class="rl" style="color:var(--teal)">브랜드 계정 운영 · 마케팅 라인 관리 (김동하 직속) <span class="newmark">v1.4</span></div>
+          <div class="ms">AE에게서 인수한 브랜드를 "숫자"로 키우고, 마케팅 실무자→어예담 라인을 직접 관리한다 — 브랜드 P&amp;L이 대행 발주의 기준.</div>
+        </div>
+        <div class="chev">▼</div>
+      </div>
+      <div class="pos-body">
+        <h4>핵심 업무</h4>
+        <div class="task-item"><span class="pri p1">P1</span><div class="tx"><b>AE 온보딩 인수 → 브랜드 계정 운영</b><span class="newmark">v1.1</span> — 계약 조건·브랜드 목표 인수, 포트폴리오 브랜드별 P&amp;L·목표 관리, 브랜드사 정기 커뮤니케이션 <div class="src">← 브랜드 파이프라인</div></div></div>
+        <div class="task-item"><span class="pri p1">P1</span><div class="tx"><b>온라인 채널 운영 성과 관리</b> — Qoo10·틱톡샵·Amazon JP 브랜드별 매출/재고/리뷰 트래킹 <div class="src">← Edge 2 · Layer 3</div></div></div>
+        <div class="task-item"><span class="pri p1">P1</span><div class="tx"><b>마케팅 실무자 → 어예담 라인 관리</b><span class="newmark">v1.4</span> — 브랜드별 대행 발주 우선순위 지휘, 대행 산출물의 매출·전환 기여를 브랜드 P&amp;L로 검증, COO 월간 리뷰에 데이터 제공 <div class="src">← 체인 ④ · §04 거버넌스 Tier 2</div></div></div>
+        <div class="task-item"><span class="pri p2">P2</span><div class="tx"><b>성과 리포트·인사이트 + 그레이딩 피드백</b> — 브랜드사 리포트, LTV·구매 여정 개선, 운영 성과 데이터를 그레이딩 플랫폼에 환류 <div class="src">← 성과관리 단계 · Edge 1</div></div></div>
+        <div class="task-item"><span class="pri p3">P3</span><div class="tx"><b>오프라인 전개 브랜드 지원</b> — 채널별 브랜드 배치·물량 계획을 세일즈와 조율 <div class="src">← Edge 3 연계</div></div></div>
+        <h4>2026 KPI (제안)</h4>
+        <div class="kpi-row"><span class="kpi">담당 브랜드 매출 성장률</span><span class="kpi">브랜드 P&amp;L 흑자율</span><span class="kpi">리포트 정시 제공률</span><span class="kpi">재구매율 개선</span></div>
+        <h4>협업 인터페이스</h4>
+        <p class="iface">보고 라인 <b>김동하</b> 직속<span class="newmark">v1.4</span> · <b>이일주</b>에게서 온보딩 인수 · <b>(채용) 마케팅 실무자</b>·<b>어예담</b> 직속 라인 관리 · <b>신세희</b>와 재고·발주 조율</p>
+      </div>
+    </div>
+
+    <!-- 시니어 오퍼레이터 -->
+    <div class="pos">
+      <div class="pos-head" onclick="togglePos(this)">
+        <div class="avatar" style="background:var(--slate)">세</div>
+        <div>
+          <div class="nm">신세희 <span class="badge b-fixed">시니어 오퍼레이터</span></div>
+          <div class="rl" style="color:var(--slate)">세일즈 실행 오너 · 일본 파트너 실무 (김남호 라인) <span class="newmark">v1.3</span></div>
+          <div class="ms">김남호가 수주한 것을 현장에서 완수한다 — SEJ 전개 실행·점포 운영·물류·통관·규제까지, 세일즈 실행의 대부분이 이 포지션을 지난다.</div>
+        </div>
+        <div class="chev">▼</div>
+      </div>
+      <div class="pos-body">
+        <h4>핵심 업무</h4>
+        <div class="task-item"><span class="pri p1">P1</span><div class="tx"><b>SEJ 물량 전개 실행 총괄</b><span class="newmark">v1.3</span> — 김남호 수주분의 전개 스케줄·납품·매대 실행, 12,000+ 점포 오퍼레이팅, 리테일 벤더 운영 실무 <div class="src">← Edge 3 · 세일즈 실행 위임</div></div></div>
+        <div class="task-item"><span class="pri p1">P1</span><div class="tx"><b>통관·규제 대응</b> — 통관 지연 리스크 관리(평균 2~3개월), 화장품 책임판매 라이선스 운영 <div class="src">← Market Insight</div></div></div>
+        <div class="task-item"><span class="pri p2">P2</span><div class="tx"><b>약기법 운영 역량 내재화</b> — 대행 활용 → 인하우스 전환, 직접 수입판매 체계 구축 <div class="src">← Edge 4</div></div></div>
+        <div class="task-item"><span class="pri p2">P2</span><div class="tx"><b>물류·재고·발주 운영</b> — 브랜드별 재고 관리, 채널별 발주·납품 스케줄 <div class="src">← 운영 전반</div></div></div>
+        <div class="task-item"><span class="pri p3">P3</span><div class="tx"><b>일본 법인 설립 실무 지원</b> — 설립 행정, 현지 파트너 실무 창구, 현지 인력 온보딩 <div class="src">← Edge 4</div></div></div>
+        <h4>2026 KPI (제안)</h4>
+        <div class="kpi-row"><span class="kpi">납기 준수율</span><span class="kpi">통관 지연 건수 최소화</span><span class="kpi">약기법 인하우스 전환 완료</span><span class="kpi">결품·클레임률</span></div>
+        <h4>협업 인터페이스</h4>
+        <p class="iface">보고 라인 <b>김남호</b>(체인 ①: 세일즈 실행 직속) · <b>이일주</b>에게서 계약 브랜드 실행 인계 수신(체인 ③)<span class="newmark">v1.4</span> · <b>김건웅</b>의 법인 설립 실무 지원 · <b>김민석</b>과 재고·발주 조율</p>
+      </div>
+    </div>
+
+    <!-- 템플릿 빈 카드 -->
+    <div class="pos" style="border-style:dashed;background:transparent">
+      <div class="pos-head" onclick="togglePos(this)">
+        <div class="avatar" style="background:#c3cede">+</div>
+        <div>
+          <div class="nm" style="color:var(--ink-3)">(신규 포지션) <span class="badge b-goal">템플릿</span></div>
+          <div class="rl" style="color:var(--ink-3)">역할명 · 담당 축</div>
+          <div class="ms" style="color:var(--ink-3)">한 줄 미션 — 이 사람이 없으면 무엇이 멈추는가를 기준으로 작성.</div>
+        </div>
+        <div class="chev">▼</div>
+      </div>
+      <div class="pos-body">
+        <h4>핵심 업무</h4>
+        <div class="task-item"><span class="pri p1">P1</span><div class="tx" style="color:var(--ink-3)">확정 매출·계약과 직결된 업무 <div class="src">← 근거가 되는 IR 전략</div></div></div>
+        <div class="task-item"><span class="pri p2">P2</span><div class="tx" style="color:var(--ink-3)">협의·확장 단계 업무</div></div>
+        <div class="task-item"><span class="pri p3">P3</span><div class="tx" style="color:var(--ink-3)">목표·준비 단계 업무</div></div>
+        <h4>2026 KPI (제안)</h4>
+        <div class="kpi-row"><span class="kpi" style="opacity:.5">측정 가능한 지표 3~4개</span></div>
+        <h4>협업 인터페이스</h4>
+        <p class="iface" style="color:var(--ink-3)">누구와, 어떤 주기로, 무엇을 주고받는지 명시.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════ 6. R&R 매트릭스 ════════ -->
+<section id="matrix">
+  <div class="sec-label">06 · R&amp;R Matrix <span class="badge b-new">v1.2 개편</span></div>
+  <h2>전략 트랙 × 담당 매트릭스</h2>
+  <p class="sec-desc">이름 칩이나 표의 이름을 클릭하면 해당 인원의 담당 트랙만 강조됩니다.
+  v1.4 변경: 마케팅 실행·대행 관리의 A가 김민석으로 이동(체인 ④: 동하→민석→실무자→어예담), 김동하는 플랜·예산 협의(C)로 관여.</p>
+
+  <div class="chips" id="chips">
+    <button class="chip on" data-p="all">전체</button>
+    <button class="chip" data-p="김건웅">김건웅</button>
+    <button class="chip" data-p="김동하">김동하</button>
+    <button class="chip" data-p="김남호">김남호</button>
+    <button class="chip" data-p="이일주">이일주</button>
+    <button class="chip" data-p="어예담">어예담</button>
+    <button class="chip" data-p="김민석">김민석</button>
+    <button class="chip" data-p="신세희">신세희</button>
+    <button class="chip" data-p="신규" style="border-style:dashed;color:var(--red)">+ 신규 채용</button>
+  </div>
+
+  <div class="matrix-wrap">
+    <table class="matrix" id="mtx">
+      <thead>
+        <tr>
+          <th style="text-align:left;padding-left:12px">전략 트랙</th>
+          <th data-p="김건웅"><span class="thn">김건웅</span>CEO</th>
+          <th data-p="김동하"><span class="thn">김동하</span>COO</th>
+          <th data-p="김남호"><span class="thn">김남호</span>세일즈</th>
+          <th data-p="이일주"><span class="thn">이일주</span>AE</th>
+          <th data-p="어예담"><span class="thn">어예담</span>마케팅</th>
+          <th data-p="김민석"><span class="thn">김민석</span>AM</th>
+          <th data-p="신세희"><span class="thn">신세희</span>오퍼레이터</th>
+          <th data-p="신규" style="color:var(--red)"><span class="thn" style="color:var(--red)">신규 채용</span>마케팅 실무</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th>브랜드 소싱 · 독점권<span class="sub">듀얼 디렉션(남호+동하) · 계약 · 포트폴리오 6개</span></th>
+          <td><span class="cell c-A">A</span></td><td><span class="cell c-C">C</span></td><td><span class="cell c-S">S</span></td><td><span class="cell c-R">R</span></td><td></td><td><span class="cell c-S">S</span></td><td></td><td></td></tr>
+        <tr><th>온/오프 통합 마케팅 플랜<span class="sub">GTM · 채널 믹스 · 검증 프로세스 설계 (v1.1)</span></th>
+          <td><span class="cell c-C">C</span></td><td><span class="cell c-R">R</span></td><td><span class="cell c-C">C</span></td><td><span class="cell c-C">C</span></td><td></td><td><span class="cell c-C">C</span></td><td></td><td><span class="cell c-S">S</span></td></tr>
+        <tr><th>마케팅 실행 · 대행 관리<span class="sub">벡터컴/제이펀 · 시딩 3사 · ABBG — 체인 ④ (v1.4)</span></th>
+          <td></td><td><span class="cell c-C">C</span></td><td></td><td></td><td><span class="cell c-S">S</span></td><td><span class="cell c-A">A</span></td><td></td><td><span class="cell c-R">R</span></td></tr>
+        <tr><th>오프라인 세일즈 · 채널 확장<span class="sub">SEJ 55~60억 · 패미마 · 준버라이어티·GMS (v1.1)</span></th>
+          <td><span class="cell c-A">A</span></td><td><span class="cell c-C">C</span></td><td><span class="cell c-R">R</span></td><td><span class="cell c-C">C</span></td><td></td><td><span class="cell c-S">S</span></td><td><span class="cell c-S">S</span></td><td></td></tr>
+        <tr><th>일본 법인 · 상사 파트너십<span class="sub">법인 설립 · 아라타/이토추 · 약기법 내재화</span></th>
+          <td><span class="cell c-R">R</span></td><td><span class="cell c-C">C</span></td><td><span class="cell c-S">S</span></td><td></td><td></td><td></td><td><span class="cell c-S">S</span></td><td></td></tr>
+        <tr><th>CN→JP 파이프라인<span class="sub">중국 브랜드 파일럿 · 채널 검증</span></th>
+          <td><span class="cell c-R">R</span></td><td><span class="cell c-C">C</span></td><td><span class="cell c-S">S</span></td><td><span class="cell c-S">S</span></td><td></td><td></td><td><span class="cell c-C">C</span></td><td></td></tr>
+        <tr><th>데이터 인프라 · 그레이딩 2.0<span class="sub">커머스 데이터 파트너십 · 플랫폼 고도화</span></th>
+          <td><span class="cell c-C">C</span></td><td><span class="cell c-R">R</span></td><td></td><td><span class="cell c-S">S</span></td><td></td><td><span class="cell c-S">S</span></td><td></td><td></td></tr>
+        <tr><th>브랜드 운영 · 성과관리<span class="sub">브랜드 P&amp;L · 리포트 · LTV 개선</span></th>
+          <td></td><td><span class="cell c-A">A</span></td><td><span class="cell c-C">C</span></td><td><span class="cell c-C">C</span></td><td><span class="cell c-S">S</span></td><td><span class="cell c-R">R</span></td><td><span class="cell c-S">S</span></td><td><span class="cell c-S">S</span></td></tr>
+        <tr><th>세일즈 실행 · 운영 · 물류<span class="sub">SEJ 전개 실행 · 12,000 점포 · 통관 · 약기법 (v1.3)</span></th>
+          <td></td><td><span class="cell c-C">C</span></td><td><span class="cell c-A">A</span></td><td></td><td></td><td><span class="cell c-C">C</span></td><td><span class="cell c-R">R</span></td><td></td></tr>
+        <tr><th>투자 · 재무 · IPO 준비<span class="sub">8억 라운드 · Use of Funds · 외부감사 대비</span></th>
+          <td><span class="cell c-R">R</span></td><td><span class="cell c-S">S</span></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="legend">
+    <span><span class="cell c-R">R</span> 주관 (Responsible) — 실행을 이끄는 사람</span>
+    <span><span class="cell c-A">A</span> 최종책임 (Accountable) — 결과를 책임지는 사람</span>
+    <span><span class="cell c-S">S</span> 지원 (Support) — 실무 지원</span>
+    <span><span class="cell c-C">C</span> 협의 (Consulted) — 의견·정보 제공</span>
+  </div>
+  <div class="note"><b>v1.4 검증 노트:</b> ① CEO는 단일 트리 최상단으로서 전 트랙의 최종 의사결정자이며, 표의 A/R은 실질 운영 책임 기준입니다.
+  ② 세일즈 라인(김남호 A + 신세희 R)이 수주부터 실행까지 완결 — 김동하는 세일즈 실행에 C로만 관여합니다.
+  ③ 대행 관리는 체인 ④(동하 플랜 승인 → 민석 A → 실무자 R → 어예담 S)로 정렬 — R은 채용 확정, 입사 전까지 김동하 임시 겸무.
+  ④ 김민석은 A/R 2개 + 실무자 라인 관리로 부하가 커진 포지션입니다. 브랜드 5개째 계약 시 AM 추가 채용 트리거(§08)를 앞당기는 판단이 필요할 수 있습니다.
+  ⑤ 어예담(파트타임)은 전 트랙 S 이하 배치 — R/A를 파트타임에게 두지 않는 것이 원칙입니다.</div>
+</section>
+
+<!-- ════════ 7. 분기 로드맵 ════════ -->
+<section id="roadmap">
+  <div class="sec-label">07 · 2026 Quarterly Focus</div>
+  <h2>분기별 팀 포커스 (안)</h2>
+  <p class="sec-desc">SEJ 물량이 하반기에 집중되는 구조이므로, 상반기는 인프라(법인·독점권·검증·대행 체계)를 완성하고 하반기에 전개를 완수하는 시퀀스입니다.</p>
+  <div class="mile">
+    <div class="mcard"><div class="q">Q1 — 기반 구축</div>
+      <li>8억 라운드 클로징 (건웅)</li><li>일본 법인 설립 절차 개시 (건웅·세희)</li><li>온/오프 통합 마케팅 플랜 v1 + 대행 물량 배분 확정 (동하)</li><li>마케팅 실무자 채용 완료 — 최우선 (동하)</li><li>브랜드 독점권 1차 계약 (일주)</li></div>
+    <div class="mcard"><div class="q">Q2 — 검증 · 온보딩</div>
+      <li>상사 코드 가동·MOU 체결 (건웅)</li><li>대행 창구 이관·체계 안정화 (신규 실무자·예담)</li><li>그레이딩 2.0 고도화 착수 (동하)</li><li>포트폴리오 4~5개 체제, AE→AM 인계 (일주·민석)</li></div>
+    <div class="mcard"><div class="q">Q3 — 전개 개시</div>
+      <li>SEJ Qoo10 Pick 하반기 전개 개시 (남호·세희)</li><li>Connected Commerce 계약 전환 (남호)</li><li>CN→JP 파일럿 개시 (건웅)</li><li>O2O 연계 캠페인 — 플랜 동하 · 실행 예담</li></div>
+    <div class="mcard"><div class="q">Q4 — 완수 · 증명</div>
+      <li>SEJ 물량 전개 완수 → 마일스톤 ② (남호)</li><li>브랜드 6개 체제 완성 → 마일스톤 ③ (일주)</li><li>연매출 78~85억 마감 (동하)</li><li>외부감사 대비 정비 착수 (건웅)</li></div>
+  </div>
+</section>
+
+<!-- ════════ 8. 인력 갭 분석 ════════ -->
+<section id="hiring">
+  <div class="sec-label">08 · Capacity Gap Analysis <span class="badge b-new">v1.2 재진단</span></div>
+  <h2>인력이 부족한 영역 — 우선순위 진단</h2>
+  <p class="sec-desc">어예담 매니저의 파트타임 조건을 반영해 재진단했습니다. 현재 가장 빈 곳은 <b>대행 5개 팀을 움직이는 풀타임 실무자의 부재</b> —
+  대행 계약은 있는데 지휘자가 없는 상태입니다. <span class="badge b-warn">지금</span>은 2026 목표에 직접 병목, <span class="badge" style="background:var(--amber-soft);color:var(--amber)">조건 충족 시</span>는 트리거 도래 시 착수.</p>
+  <div class="grid3">
+    <div class="hire" style="border-color:var(--red);border-style:solid"><span class="when w-now">채용 확정 — 진행 중</span><h3>마케팅 실무자 (대행 컨트롤타워)</h3>
+      <p>벡터컴/제이펀·시딩 3사·ABBG 등 5개 대행 팀이 이미 가동 중인데, 이들의 단일 창구가 없습니다. 어예담(파트타임)은 데일리 창구를 감당할 수 없고 김동하 겸무는 마케팅 플랜을 잠식 — <b>대행 비용은 나가는데 지휘가 비어 있는 상태가 가장 큰 누수</b>입니다.</p>
+      <div class="cover"><b>채용 전 임시:</b> 김동하 창구 겸무 + 어예담 검수·취합 보조 · JD는 §05 카드 참고</div></div>
+    <div class="hire"><span class="when w-now">지금 — 2순위</span><h3>재무 · 회계</h3>
+      <p>8억 라운드 집행 관리 + 일본 법인 포함 연결 회계 + 2027 H2 외부감사 대비를 전담하는 사람이 없습니다. 현재 김동하 COO가 겸무 — 마케팅 플랜 + 대행 임시 창구까지 겹친 지금 구조에서는 유지 불가능.</p>
+      <div class="cover"><b>임시 커버:</b> 회계법인 기장 + 파트타임 CFO(주 1~2일) → 2027 감사 개시 전 정규 채용</div></div>
+    <div class="hire"><span class="when w-now">지금 — SEJ 전개 전 (Q2 내)</span><h3>물류 · 오퍼레이션 보조</h3>
+      <p>신세희 1인에 12,000점포 운영 + 통관 + 약기법 내재화 + 법인 실무가 집중. 하반기 SEJ 55~60억 전개가 시작되면 단일 장애점(SPOF)이 됩니다.</p>
+      <div class="cover"><b>임시 커버:</b> 3PL 위탁 범위 확대 + 주니어 오퍼레이터 1명 선채용</div></div>
+    <div class="hire"><span class="when w-soon">법인 설립 직후</span><h3>일본 현지 운영 담당</h3>
+      <p>일본 법인 소속. 약기법 인하우스 운영, 현지 리테일 대응, 상사 실무. 신세희 오퍼레이터의 현지 카운터파트. Use of Funds "법인 설립·핵심 인력(1.5~2억)" 예산과 직결.</p>
+      <div class="cover"><b>트리거:</b> 법인 등기 완료 시점에 채용 개시</div></div>
+    <div class="hire"><span class="when w-later">브랜드 5개 이상 시점</span><h3>브랜드 AM 추가</h3>
+      <p>포트폴리오 6개 체제에서 AM 1인이 관리 가능한 브랜드 수(통상 3~4개)를 초과할 때. 김민석 AM과 브랜드 분담 + 대행 성과 검증 업무 분산.</p>
+      <div class="cover"><b>트리거:</b> 운영 브랜드 5개째 계약 시점</div></div>
+    <div class="hire"><span class="when w-later">파일럿 본격화 시</span><h3>그레이딩 개발 · 중화권 BD</h3>
+      <p>그레이딩 2.0 고도화의 기술 리소스(현재 외주 전제)와, CN→JP 파일럿의 더우인 검증 브랜드 발굴·중국 브랜드사 커뮤니케이션. 둘 다 성과 확인 후 채용 판단.</p>
+      <div class="cover"><b>임시 커버:</b> 개발 외주 + CEO 네트워크 활용</div></div>
+  </div>
+  <div class="note"><b>진단 요약 (v1.2):</b> 실행량은 대행 5개 팀으로 확보되어 있으므로, 빈 곳은 실행이 아니라 <b>지휘·검증·통과 능력</b> 세 곳입니다 —
+  ① 대행을 움직이는 지휘자(마케팅 실무자, 1순위) ② 돈의 신뢰를 만드는 재무·회계(2순위) ③ SEJ 물량을 사고 없이 통과시키는 물류 보조(3순위, Q2 데드라인).
+  전략적으로는 "채용으로 실행을 늘리는" 것이 아니라 "채용으로 이미 사둔 실행(대행 비용)의 효율을 회수하는" 순서입니다.</div>
+</section>
+
+<footer>
+  Veloworks Team Builder v1.4 · 2026 IR 덱 전략 기반 · 4개 보고 체인 매트릭스 조직 확정 · 대행 네트워크 외부 별도 구분 · 어예담 = 대행 브랜드 콘텐츠 관장 · KPI와 R&amp;R은 팀 협의로 확정하는 템플릿 · Confidential
+</footer>
+
+</div>
+
+<div class="edit-toolbar">
+  <button class="ebtn ghost" id="btnReset" title="저장된 수정 내용을 지우고 원본으로 되돌립니다">↺ 초기화</button>
+  <button class="ebtn ghost" id="btnDownload" title="현재 상태를 HTML 파일로 다운로드">⬇ HTML 다운로드</button>
+  <button class="ebtn primary" id="btnEdit">✏️ 텍스트 편집</button>
+</div>
+<div class="edit-hint">편집 모드: 파란 점선 영역의 텍스트를 클릭해 바로 수정하세요. "완료"를 누르면 이 브라우저에 자동 저장됩니다. (조직도 SVG는 편집 제외)</div>
+<div class="edit-saved" id="savedToast">✓ 이 브라우저에 저장되었습니다</div>
+
+<script>
+// ═══ 텍스트 편집 기능 ═══
+const EDIT_KEY='vw-team-builder-edits-v1';
+const editRegions=()=>[document.querySelector('header .wrap'),...document.querySelectorAll('.wrap > section'),document.querySelector('footer')].filter(Boolean);
+// 저장본 복원 (이벤트 바인딩 전에 실행)
+try{
+  const saved=JSON.parse(localStorage.getItem(EDIT_KEY)||'null');
+  if(saved){ editRegions().forEach((el,i)=>{ if(saved[i]!=null) el.innerHTML=saved[i]; }); }
+}catch(e){}
+
+function setEditing(on){
+  document.body.classList.toggle('editing',on);
+  editRegions().forEach(el=>{
+    el.setAttribute('contenteditable',on?'true':'false');
+    if(!on) el.removeAttribute('contenteditable');
+    // SVG는 contenteditable 미지원 → 편집 대상에서 제외 표시만
+  });
+  document.getElementById('btnEdit').textContent=on?'✓ 완료 (저장)':'✏️ 텍스트 편집';
+  if(!on) saveEdits();
+}
+function saveEdits(){
+  try{
+    localStorage.setItem(EDIT_KEY,JSON.stringify(editRegions().map(el=>el.innerHTML)));
+    const t=document.getElementById('savedToast');t.style.display='block';setTimeout(()=>t.style.display='none',1800);
+  }catch(e){ alert('이 브라우저에서는 저장이 지원되지 않습니다. "HTML 다운로드"로 보관하세요.'); }
+}
+document.getElementById('btnEdit').addEventListener('click',()=>setEditing(!document.body.classList.contains('editing')));
+document.getElementById('btnDownload').addEventListener('click',()=>{
+  const wasEditing=document.body.classList.contains('editing');
+  if(wasEditing) setEditing(false);
+  const clone=document.documentElement.cloneNode(true);
+  clone.querySelectorAll('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'));
+  const blob=new Blob(['<!DOCTYPE html>\n'+clone.outerHTML],{type:'text/html'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='veloworks_team_builder_edited.html';a.click();URL.revokeObjectURL(a.href);
+});
+document.getElementById('btnReset').addEventListener('click',()=>{
+  if(confirm('저장된 수정 내용을 모두 지우고 원본으로 되돌릴까요?')){
+    try{localStorage.removeItem(EDIT_KEY);}catch(e){}
+    location.reload();
+  }
+});
+
+// 포지션 카드 토글
+function togglePos(head){ if(document.body.classList.contains('editing'))return; head.parentElement.classList.toggle('open'); }
+
+// 매트릭스 인원 필터
+const chips=document.querySelectorAll('.chip');
+const table=document.getElementById('mtx');
+const headCells=[...table.querySelectorAll('thead th')].slice(1);
+const names=headCells.map(th=>th.dataset.p);
+function highlight(person){
+  chips.forEach(c=>c.classList.toggle('on',c.dataset.p===person));
+  const rows=table.querySelectorAll('tbody tr');
+  if(person==='all'){
+    table.querySelectorAll('td,th').forEach(el=>el.classList.remove('dim'));
+    document.querySelectorAll('.strat').forEach(s=>s.style.opacity=1);
+    return;
+  }
+  const idx=names.indexOf(person);
+  headCells.forEach((th,i)=>th.classList.toggle('dim',i!==idx));
+  rows.forEach(row=>{
+    const tds=[...row.querySelectorAll('td')];
+    const active=tds[idx]&&tds[idx].textContent.trim()!=='';
+    row.querySelector('th').classList.toggle('dim',!active);
+    tds.forEach((td,i)=>td.classList.toggle('dim',i!==idx||!active));
+  });
+  document.querySelectorAll('.strat').forEach(s=>{
+    s.style.opacity=(s.dataset.owners||'').includes(person)?1:.35;
+  });
+}
+chips.forEach(c=>c.addEventListener('click',()=>highlight(c.dataset.p)));
+headCells.forEach(th=>th.addEventListener('click',()=>highlight(th.dataset.p)));
+
+// 네비 활성 표시
+const links=document.querySelectorAll('nav a');
+const secs=[...links].map(a=>document.querySelector(a.getAttribute('href')));
+window.addEventListener('scroll',()=>{
+  let cur=0;
+  secs.forEach((s,i)=>{ if(s&&s.getBoundingClientRect().top<120) cur=i; });
+  links.forEach((a,i)=>a.classList.toggle('on',i===cur));
+},{passive:true});
+</script>
+</body>
+</html>
